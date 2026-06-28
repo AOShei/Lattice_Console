@@ -1,0 +1,18 @@
+# PrintHost - Python dependencies
+#
+# The user interface depends on PyGObject + GTK4 + libadwaita, which are best
+# installed as SYSTEM packages, not from pip. On Fedora:
+#
+#     sudo dnf install python3-gobject gtk4 libadwaita
+#
+# For talking to a real printer you need exactly one small package: pyserial.
+# It is pure Python, installs in seconds, and needs no compiler. Without it the
+# app still runs against the built-in simulator.
+
+pyserial>=3.5
+
+# Optional, only if you later want printcore's robust file-streaming instead of
+# the built-in pyserial backend. NOTE: this also pulls in wxPython, which on
+# Linux usually has to compile from source. You do NOT need this for the app.
+#
+# Printrun>=2.0.0
